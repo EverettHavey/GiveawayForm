@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$5M Grand Prize Entry</title>
+    <style>
+        :root {
+            --emerald: #065f46;
+            --gold: #d4af37;
+            --slate: #1e293b;
+            --white: #ffffff;
+            --soft-gray: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Garamond', serif, 'Inter';
+            background-color: var(--soft-gray);
+            color: var(--slate);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .luxury-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            border-top: 8px solid var(--emerald);
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #fcfcfc, #f8fafc);
+        }
+
+        .grand-prize-text {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--emerald);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .amount {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 0;
+            color: var(--slate);
+        }
+
+        .form-section {
+            padding: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .input-field {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #64748b;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        input:focus {
+            border-bottom-color: var(--emerald);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--emerald);
+            color: white;
+            padding: 18px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #047857;
+        }
+
+        #success-screen {
+            display: none;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .verification-badge {
+            color: var(--emerald);
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="luxury-card">
+    <div id="entry-ui">
+        <div class="header">
+            <div class="grand-prize-text">Official Entry Form</div>
+            <h1 class="amount">$5,000,000</h1>
+            <p style="color: var(--gold); font-weight: bold; margin-top: 5px;">CASH GRAND PRIZE</p>
+        </div>
+
+        <div class="form-section">
+            <form id="cashForm">
+                <div class="input-field">
+                    <label>Legal Full Name</label>
+                    <input type="text" id="fullName" placeholder="As it appears on ID" required>
+                </div>
+
+                <div class="input-field">
+                    <label>Official Email</label>
+                    <input type="email" id="email" placeholder="email@address.com" required>
+                </div>
+
+                <div class="input-field">
+                    <label>Country of Residence</label>
+                    <input type="text" id="country" placeholder="United States" required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="btnText">REGISTER ENTRY</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="success-screen">
+        <div class="verification-badge">🏛️</div>
+        <h2 style="margin-bottom: 10px;">Entry Secured</h2>
+        <p style="color: #64748b; line-height: 1.6;">
+            Your entry for the <strong>$5,000,000</strong> prize has been successfully registered in our secure database. 
+            A confirmation receipt has been sent to your email.
+        </p>
+        <button onclick="window.location.href='index.html'" style="margin-top: 30px; background: none; border: 1px solid #ccc; padding: 10px 20px; cursor: pointer; border-radius: 4px;">Return to Portal</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('cashForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.getElementById('btnText');
+        btn.disabled = true;
+        btn.innerText = "ENCRYPTING & SENDING...";
+
+        // Simulate high-security processing delay
+        setTimeout(() => {
+            document.getElementById('entry-ui').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+        }, 2500);
+    });
+</script>
+
+</body>
+</html>

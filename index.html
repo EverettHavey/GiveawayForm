@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Giveaway Portal</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+        }
+
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -50px auto 50px;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .prize-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prize-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-placeholder {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+
+        .card-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: auto;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .status-tag {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Active Giveaways</h1>
+    <p>Choose a prize below and enter for your chance to win!</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+        
+        <div class="prize-card">
+            <div class="image-placeholder" style="background-image: url('images/robuxcoin.webp');"></div>
+            <div class="card-content">
+                <span class="status-tag">LIVE NOW</span>
+                <h2>Robux Giveaway</h2>
+                <p>Get a chance to boost your balance with our massive digital currency giveaway. Valid for all players!</p>
+                <a href="robuxgiveaway.html" class="btn">Enter Now</a>
+            </div>
+        </div>
+
+        <div class="prize-card">
+            <div class="image-placeholder" style="background-image: url('images/CashPile.webp');"></div>
+            <div class="card-content">
+                <span class="status-tag">MEGA PRIZE</span>
+                <h2>$5,000,000 Grand Prize</h2>
+                <p>Our biggest giveaway ever. One lucky winner will take home five million dollars in cash. Don't miss out!</p>
+                <a href="cashgiveaway.html" class="btn">Enter for $5M</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer style="text-align: center; color: var(--gray); font-size: 0.8rem; padding-bottom: 40px;">
+    &copy; 2026 Mega Giveaway Portal. All Rights Reserved.
+</footer>
+
+</body>
+</html>
